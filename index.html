@@ -23,7 +23,13 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#8f969f}.modal{posi
 .empty{padding:35px;text-align:center;color:#9da4ac;border:1px dashed #424950;border-radius:13px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr .6fr}.top{gap:10px}.navbtn{padding:9px}.hero-copy{padding:25px}}
 @media(max-width:650px){.wrap{padding:0 13px}.top{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 0}.logo{font-size:25px}.search{order:3;flex-basis:100%}.subnav{padding-bottom:10px}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:25px}.hero-art{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:145px;font-size:53px}.info{padding:10px}.name{font-size:13px}.price{font-size:18px}.section-head{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
-</style></head>
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#090a0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icons/icon-192.png">
+</head>
 <body>
 <header><div class="wrap">
  <div class="top"><a class="logo" href="#" onclick="goHome()">ϟ VOLT<span>.</span></a>
@@ -89,5 +95,11 @@ function checkout(){document.getElementById('modalContent').innerHTML=`<div clas
 function submitSeller(e){e.preventDefault();let a=Object.fromEntries(new FormData(e.target));a.status='На проверке';let apps=JSON.parse(localStorage.getItem('volt_apps')||'[]');apps.push(a);localStorage.setItem('volt_apps',JSON.stringify(apps));toast('Демо-заявка сохранена в этом браузере');showView('account')}
 function appStatus(i,s){let a=JSON.parse(localStorage.getItem('volt_apps')||'[]');a[i].status=s;localStorage.setItem('volt_apps',JSON.stringify(a));showView('admin')}
 initCats();counts();renderProducts();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
 </script>
 </body></html>
