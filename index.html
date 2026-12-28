@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOLT — маркетплейс</title>
+<style>
+:root{--bg:#090a0c;--panel:#111316;--panel2:#171a1e;--line:#30343a;--muted:#9ba1a9;--silver:#e6e9ed;--accent:#c5cbd2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--silver);font:15px/1.45 Inter,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1280px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:#090a0cf2;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top{height:76px;display:flex;align-items:center;gap:24px}.logo{font-size:30px;font-weight:950;letter-spacing:2px;color:#fff;text-decoration:none;white-space:nowrap}.logo span{color:#9fa6af}
+.search{display:flex;flex:1;background:#171a1e;border:1px solid #41464e;border-radius:12px;overflow:hidden}.search input{width:100%;padding:13px 15px;background:transparent;border:0;outline:0;color:white}.search button,.btn{border:1px solid #737b85;background:linear-gradient(135deg,#e9edf1,#929ba5);color:#090a0c;border-radius:10px;padding:11px 16px;font-weight:800}.navbtn{background:transparent;color:#e3e6e9;border:1px solid var(--line);border-radius:10px;padding:10px 12px;white-space:nowrap}.navbtn:hover,.chip:hover{border-color:#aeb5bd}
+.subnav{display:flex;gap:10px;padding:0 0 14px;overflow:auto}.chip{white-space:nowrap;border:1px solid var(--line);background:#121519;color:#cbd0d6;padding:8px 13px;border-radius:999px}
+main{padding:25px 0 60px}.hero{display:grid;grid-template-columns:1.15fr .85fr;min-height:290px;border:1px solid #515963;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 85% 20%,#555d67 0,#22262c 25%,#101215 65%);position:relative}
+.hero-copy{padding:38px;align-self:center}.eyebrow{color:#aeb5bd;letter-spacing:3px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(34px,5vw,62px);line-height:.98;margin:15px 0}.hero p{color:#b6bdc5;max-width:540px}.hero-art{display:flex;align-items:center;justify-content:center;font-size:clamp(100px,18vw,220px);color:#c6ccd3;text-shadow:0 15px 35px #000;transform:rotate(-12deg)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:32px 0 16px;gap:12px}.section-head h2{margin:0;font-size:25px}.muted{color:var(--muted)}.filters{display:flex;gap:9px;flex-wrap:wrap}.filters select{background:#15181c;color:#e4e7eb;border:1px solid var(--line);border-radius:9px;padding:9px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.18s}.card:hover{transform:translateY(-3px);border-color:#8f98a2}.photo{height:190px;background:linear-gradient(145deg,#292e34,#101215);display:flex;align-items:center;justify-content:center;font-size:68px;position:relative}.discount{position:absolute;left:12px;top:12px;background:#e7eaee;color:#111;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:900}.heart{position:absolute;right:11px;top:10px;background:#111b;color:white;border:1px solid #626a73;border-radius:50%;width:34px;height:34px}.info{padding:13px}.name{font-weight:700;min-height:42px}.price{font-size:21px;font-weight:900;margin:9px 0 2px}.old{color:#777f88;text-decoration:line-through;font-size:12px;margin-left:7px}.rating{color:#c5cbd2;font-size:12px}.card-actions{display:flex;gap:7px;margin-top:12px}.card-actions button{flex:1}.secondary{background:#191d21;color:#e3e7eb;border:1px solid #444b53;border-radius:9px;padding:10px;font-weight:700}
+.badge{font-size:11px;color:#c4cbd2;border:1px solid #515963;padding:3px 7px;border-radius:99px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:25px}.panel h2{margin-top:0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{background:#171a1e;color:#cbd0d6;border:1px solid var(--line);border-radius:9px;padding:9px 13px}.tab.active{background:#e5e9ed;color:#101215;border-color:#e5e9ed;font-weight:800}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#aeb5bd}.field input,.field select,.field textarea{background:#0d0f12;color:white;border:1px solid #41464e;border-radius:9px;padding:11px;min-width:0}.field textarea{min-height:90px;resize:vertical}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{color:#aeb5bd;font-size:12px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#8f969f}.modal{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{background:#14171b;border:1px solid #626a73;border-radius:18px;max-width:600px;width:100%;max-height:90vh;overflow:auto;padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{background:transparent;color:white;border:0;font-size:25px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e8ebef;color:#111;padding:12px 18px;border-radius:10px;font-weight:800;display:none;z-index:50}
+.empty{padding:35px;text-align:center;color:#9da4ac;border:1px dashed #424950;border-radius:13px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr .6fr}.top{gap:10px}.navbtn{padding:9px}.hero-copy{padding:25px}}
+@media(max-width:650px){.wrap{padding:0 13px}.top{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 0}.logo{font-size:25px}.search{order:3;flex-basis:100%}.subnav{padding-bottom:10px}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:25px}.hero-art{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:145px;font-size:53px}.info{padding:10px}.name{font-size:13px}.price{font-size:18px}.section-head{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style></head>
+<body>
+<header><div class="wrap">
+ <div class="top"><a class="logo" href="#" onclick="goHome()">ϟ VOLT<span>.</span></a>
+  <div class="search"><input id="search" placeholder="Найти товары на VOLT..." oninput="renderProducts()"><button onclick="renderProducts()">Найти</button></div>
+  <button class="navbtn" onclick="showView('favorites')">♡ <span id="favCount">0</span></button>
+  <button class="navbtn" onclick="showView('cart')">Корзина <span id="cartCount">0</span></button>
+  <button class="navbtn" onclick="showView('account')">Профиль</button>
+ </div>
+ <div class="subnav" id="categories"></div>
+</div></header>
+<main class="wrap">
+<section id="homeView">
+ <div class="hero"><div class="hero-copy"><div class="eyebrow">МАРКЕТПЛЕЙС НОВОГО ПОКОЛЕНИЯ</div><h1>БОЛЬШЕ.<br>ЧЕМ ПРОСТО<br>ПОКУПКИ.</h1><p>Открывай товары, сравнивай предложения и собирай всё нужное в одном месте. VOLT — покупки в новом измерении.</p><button class="btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Перейти в каталог →</button></div><div class="hero-art">ϟ</div></div>
+ <div class="section-head"><h2 id="catalog">Популярные товары</h2><div class="filters"><select id="sort" onchange="renderProducts()"><option value="popular">Сначала популярные</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option></select></div></div>
+ <div class="grid" id="productGrid"></div>
+</section>
+<section id="contentView" style="display:none"></section>
+<section class="panel"><div class="section-head"><h2>Продавцам</h2><span class="badge">VOLT PARTNERS</span></div><p class="muted">Развивай свой магазин на VOLT. Подай заявку на подключение — после проверки команда сможет связаться с тобой.</p><button class="btn" onclick="showView('seller')">Стать продавцом →</button></section>
+</main>
+<footer><div class="wrap">© 2026 VOLT. Демонстрационный маркетплейс. Заказы и платежи не обрабатываются.</div></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox" id="modalContent"></div></div><div class="toast" id="toast"></div>
+<script>
+const seed=[
+{id:1,n:'Наушники беспроводные',c:'Электроника',p:4990,old:6990,r:4.9,e:'🎧',d:'Чистый звук, удобная посадка и зарядный кейс. Демонстрационная карточка товара.'},
+{id:2,n:'Смарт-часы Steel',c:'Электроника',p:7290,old:9990,r:4.8,e:'⌚',d:'Умные функции, лаконичный металлический корпус и яркий экран.'},
+{id:3,n:'Кроссовки Urban',c:'Одежда и обувь',p:3890,old:5490,r:4.7,e:'👟',d:'Повседневная модель для городского стиля.'},
+{id:4,n:'Рюкзак City',c:'Аксессуары',p:2590,old:3290,r:4.8,e:'🎒',d:'Вместительный рюкзак с отделением для ноутбука.'},
+{id:5,n:'Лампа настольная',c:'Дом и интерьер',p:1790,old:2290,r:4.6,e:'💡',d:'Минималистичная лампа для рабочего пространства.'},
+{id:6,n:'Клавиатура механическая',c:'Электроника',p:6490,old:7990,r:4.9,e:'⌨️',d:'Механические переключатели и компактный формат.'},
+{id:7,n:'Кофемолка Compact',c:'Дом и интерьер',p:3190,old:3990,r:4.5,e:'☕',d:'Компактная техника для домашней кухни.'},
+{id:8,n:'Фитнес-коврик',c:'Спорт и отдых',p:1490,old:1990,r:4.7,e:'🧘',d:'Нескользящая поверхность для тренировок.'}
+];
+let products=JSON.parse(localStorage.getItem('volt_products')||'null')||seed;
+let cart=JSON.parse(localStorage.getItem('volt_cart')||'{}'),favs=JSON.parse(localStorage.getItem('volt_favs')||'[]');
+let activeCat='Все товары',view='home';
+const cats=['Все товары','Электроника','Одежда и обувь','Дом и интерьер','Красота и уход','Спорт и отдых','Аксессуары'];
+const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+function persist(){localStorage.setItem('volt_products',JSON.stringify(products));localStorage.setItem('volt_cart',JSON.stringify(cart));localStorage.setItem('volt_favs',JSON.stringify(favs));}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1900)}
+function counts(){document.getElementById('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('favCount').textContent=favs.length}
+function initCats(){document.getElementById('categories').innerHTML=cats.map(c=>`<button class="chip" onclick="setCat('${c}')">${c}</button>`).join('')}
+function setCat(c){activeCat=c;goHome();renderProducts()}
+function goHome(){view='home';document.getElementById('homeView').style.display='block';document.getElementById('contentView').style.display='none';document.getElementById('categories').style.display='flex'}
+function renderProducts(){
+ let q=(document.getElementById('search')?.value||'').toLowerCase(),arr=products.filter(p=>(activeCat==='Все товары'||p.c===activeCat)&&(!q||(p.n+' '+p.c).toLowerCase().includes(q)));
+ let sort=document.getElementById('sort')?.value||'popular';if(sort==='cheap')arr.sort((a,b)=>a.p-b.p);if(sort==='expensive')arr.sort((a,b)=>b.p-a.p);
+ document.getElementById('productGrid').innerHTML=arr.length?arr.map(p=>`<article class="card"><div class="photo"><span class="discount">-${Math.max(5,Math.round((1-p.p/p.old)*100))}%</span><button class="heart" onclick="toggleFav(${p.id})">${favs.includes(p.id)?'♥':'♡'}</button>${p.e}</div><div class="info"><div class="name">${p.n}</div><div class="rating">★ ${p.r} · ${p.c}</div><div class="price">${money(p.p)}<span class="old">${money(p.old)}</span></div><div class="card-actions"><button class="secondary" onclick="productDetails(${p.id})">Подробнее</button><button class="btn" onclick="addCart(${p.id})">В корзину</button></div></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">Ничего не найдено. Попробуй изменить запрос или категорию.</div>';
+}
+function addCart(id){cart[id]=(cart[id]||0)+1;persist();counts();toast('Добавлено в корзину')}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];persist();counts();renderProducts();if(view==='favorites')showView('favorites')}
+function productDetails(id){let p=products.find(x=>x.id===id);document.getElementById('modalContent').innerHTML=`<div class="modalhead"><h2>${p.n}</h2><button class="close" onclick="closeModal()">×</button></div><div class="photo" style="border-radius:12px;font-size:100px">${p.e}</div><p class="muted">${p.d}</p><p>Категория: ${p.c} · ★ ${p.r}</p><div class="price">${money(p.p)}</div><button class="btn" onclick="addCart(${p.id});closeModal()">Добавить в корзину</button>`;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function showView(v){view=v;document.getElementById('homeView').style.display='none';document.getElementById('categories').style.display='none';let el=document.getElementById('contentView');el.style.display='block';
+ if(v==='cart'){let rows=Object.entries(cart).filter(([id,n])=>n>0).map(([id,n])=>{let p=products.find(x=>x.id==id);return p?`<tr><td>${p.e} ${p.n}</td><td><button class="secondary" onclick="qty(${id},-1)">−</button> ${n} <button class="secondary" onclick="qty(${id},1)">+</button></td><td>${money(p.p*n)}</td><td><button class="secondary" onclick="removeCart(${id})">Удалить</button></td></tr>`:''}).join('');let total=Object.entries(cart).reduce((s,[id,n])=>s+(products.find(p=>p.id==id)?.p||0)*n,0);el.innerHTML=`<div class="section-head"><h2>Корзина</h2><button class="secondary" onclick="goHome()">← Продолжить покупки</button></div>${rows?`<div class="panel tablewrap"><table><tr><th>Товар</th><th>Количество</th><th>Сумма</th><th></th></tr>${rows}</table><h2>Итого: ${money(total)}</h2><button class="btn" onclick="checkout()">Перейти к оформлению</button></div>`:'<div class="empty">Корзина пока пуста.</div>'}`}
+ if(v==='favorites'){let a=products.filter(p=>favs.includes(p.id));el.innerHTML=`<h2>Избранное</h2><div class="grid">${a.map(p=>`<article class="card"><div class="photo">${p.e}</div><div class="info"><b>${p.n}</b><div class="price">${money(p.p)}</div><button class="btn" onclick="addCart(${p.id})">В корзину</button></div></article>`).join('')||'<div class="empty">В избранном пока ничего нет.</div>'}</div>`}
+ if(v==='account'){el.innerHTML=`<div class="panel"><h2>Личный кабинет</h2><p class="muted">Демонстрационный профиль покупателя.</p><div class="tabs"><button class="tab active">Профиль</button><button class="tab" onclick="toast('История заказов появится после подключения сервера')">Мои заказы</button><button class="tab" onclick="showView('favorites')">Избранное</button></div><p>В реальной версии здесь будут данные профиля, адреса доставки и история заказов.</p></div>`}
+ if(v==='seller'){el.innerHTML=`<div class="panel"><h2>Заявка продавца VOLT</h2><p class="muted">Демо-анкета. Не вводи реальные документы или платёжные данные.</p><form class="formgrid" onsubmit="submitSeller(event)"><div class="field"><label>Название магазина *</label><input required name="shop"></div><div class="field"><label>Контактное лицо *</label><input required name="person"></div><div class="field"><label>Рабочая почта *</label><input required type="email" name="email"></div><div class="field"><label>Регион *</label><input required name="region" placeholder="Например, Москва"></div><div class="field"><label>Категория *</label><select name="cat">${cats.slice(1).map(c=>`<option>${c}</option>`).join('')}</select></div><div class="field"><label>Форма деятельности</label><select name="type"><option>ИП</option><option>ООО</option><option>Самозанятый</option><option>Другое</option></select></div><div class="field full"><label>О магазине *</label><textarea required name="about"></textarea></div><div class="field full"><button class="btn">Отправить демо-заявку</button></div></form></div>`}
+ if(v==='admin'){let apps=JSON.parse(localStorage.getItem('volt_apps')||'[]');el.innerHTML=`<div class="panel"><h2>VOLT ADMIN · Заявки продавцов</h2><p class="muted">Демонстрационная модерация на этом устройстве.</p>${apps.map((a,i)=>`<div class="panel"><b>${a.shop}</b> · ${a.person}<p>${a.email} · ${a.region} · ${a.cat}</p><span class="badge">${a.status}</span> <button class="secondary" onclick="appStatus(${i},'Одобрена')">Одобрить</button> <button class="secondary" onclick="appStatus(${i},'Отклонена')">Отклонить</button></div>`).join('')||'<div class="empty">Заявок пока нет.</div>'}</div>`}
+}
+function qty(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];persist();counts();showView('cart')}
+function removeCart(id){delete cart[id];persist();counts();showView('cart')}
+function checkout(){document.getElementById('modalContent').innerHTML=`<div class="modalhead"><h2>Оформление заказа</h2><button class="close" onclick="closeModal()">×</button></div><p class="muted">Это демонстрация. Реальная оплата и отправка заказов не подключены.</p><div class="field"><label>Имя</label><input placeholder="Имя получателя"></div><div class="field" style="margin-top:10px"><label>Город</label><input placeholder="Город доставки"></div><button class="btn" style="margin-top:15px" onclick="closeModal();toast('Демо: заказ не отправлен и оплата не списана')">Продолжить (демо)</button>`;document.getElementById('modal').classList.add('show')}
+function submitSeller(e){e.preventDefault();let a=Object.fromEntries(new FormData(e.target));a.status='На проверке';let apps=JSON.parse(localStorage.getItem('volt_apps')||'[]');apps.push(a);localStorage.setItem('volt_apps',JSON.stringify(apps));toast('Демо-заявка сохранена в этом браузере');showView('account')}
+function appStatus(i,s){let a=JSON.parse(localStorage.getItem('volt_apps')||'[]');a[i].status=s;localStorage.setItem('volt_apps',JSON.stringify(a));showView('admin')}
+initCats();counts();renderProducts();
+</script>
+</body></html>
